@@ -1,0 +1,90 @@
+<div class="compliance-container">
+  <div class="dashboard-header">
+    <div class="title-area">
+      <h1>Compliance Management</h1>
+      <p>Monitor and maintain institutional safety standards.</p>
+    </div>
+    <button class="create-btn" (click)="toggleModal()">
+      <span>+</span> Create New Record
+    </button>
+  </div>
+
+  <div class="table-card">
+    <table class="compliance-table">
+      <thead>
+        <tr>
+          <th>Record ID</th>
+          <th>Type</th>
+          <th>Entity / School</th>
+          <th>Status</th>
+          <th>Last Updated</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let record of records">
+          <td><span class="id-badge">{{ record.id }}</span></td>
+          <td><strong>{{ record.type }}</strong></td>
+          <td>{{ record.entity }}</td>
+          <td>
+            <span class="status-pill" [ngClass]="record.status.replace(' ', '-').toLowerCase()">
+              {{ record.status }}
+            </span>
+          </td>
+          <td>{{ record.lastUpdated }}</td>
+          <td><button class="view-link">Details</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  @if (showModal) {
+    <div class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Create Compliance Record</h2>
+          <button class="close-btn" (click)="toggleModal()">&times;</button>
+        </div>
+        
+        <form [formGroup]="complianceForm" (ngSubmit)="submitCompliance()">
+          <div class="form-body">
+            <div class="form-group">
+              <label>Record Type</label>
+              <select formControlName="type">
+                <option value="">Select Type</option>
+                <option value="Fire Safety">Fire Safety</option>
+                <option value="Health & Hygiene">Health & Hygiene</option>
+                <option value="Digital Security">Digital Security</option>
+                <option value="Structural Integrity">Structural Integrity</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Entity / School</label>
+              <input type="text" formControlName="entity" placeholder="Enter school name">
+            </div>
+
+            <div class="form-group">
+              <label>Initial Status</label>
+              <select formControlName="status">
+                <option value="Compliant">Compliant</option>
+                <option value="Pending">Pending</option>
+                <option value="Non-Compliant">Non-Compliant</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Description</label>
+              <textarea formControlName="description" rows="3"></textarea>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="cancel-btn" (click)="toggleModal()">Cancel</button>
+            <button type="submit" class="save-btn" [disabled]="complianceForm.invalid">Save Record</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

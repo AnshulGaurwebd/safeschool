@@ -1,0 +1,81 @@
+.admin-container {
+  padding: 30px;
+  background-color: #f4f7f9;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+.admin-header {
+  margin-bottom: 30px;
+  border-bottom: 2px solid #e1e8ed;
+  padding-bottom: 20px;
+}
+
+.brand-section { display: flex; align-items: center; gap: 15px; }
+.admin-icon { font-size: 2.5rem; }
+.admin-header h1 { margin: 0; color: #1a202c; }
+
+.search-bar-container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+}
+
+.id-input {
+  padding: 10px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  width: 150px;
+  margin-right: 10px;
+}
+
+.load-btn {
+  background: #2b6cb0;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.table-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.table-header {
+  padding: 20px;
+  background: #edf2f7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.audit-table { width: 100%; border-collapse: collapse; }
+.audit-table th { text-align: left; padding: 15px; background: #f8fafc; color: #4a5568; font-size: 0.85rem; text-transform: uppercase; }
+.audit-table td { padding: 15px; border-top: 1px solid #e2e8f0; vertical-align: middle; }
+
+.action-bubble {
+  background: #f1f5f9;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #334155;
+  font-size: 0.9rem;
+  max-width: 300px;
+}
+
+.status-pill {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-pill.resolved { background: #c6f6d5; color: #22543d; }
+.status-pill.mitigated { background: #bee3f8; color: #2a4365; }

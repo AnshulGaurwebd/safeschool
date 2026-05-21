@@ -1,0 +1,122 @@
+<div class="teacher-container">
+  <header class="welcome-header">
+    <div class="user-greeting">
+      <h1>Hello, Educator!</h1>
+      <p>Here is your classroom safety and program overview for today.</p>
+    </div>
+  </header>
+
+  <!-- Statistics Cards -->
+  <div class="stat-cards-container">
+    <div class="glass-card stat">
+      <div class="icon-circle student">👥</div>
+      <div class="stat-content">
+        <span class="count">9</span>
+        <span class="label">Total Students</span>
+      </div>
+    </div>
+
+    <div class="glass-card stat">
+      <div class="icon-circle drill">🔥</div>
+      <div class="stat-content">
+        <span class="count">{{ daysToNextDrill }}</span>
+        <span class="label">Active Drills</span>
+      </div>
+    </div>
+
+    <!-- Training Quick Access Card -->
+    <div class="glass-card stat training-link" Link="/safety-training" style="cursor: pointer;">
+      <div class="icon-circle training">🎓</div>
+      <div class="stat-content">
+        <span class="count">{{ pendingTrainingsCount }}</span>
+        <span class="label">Assigned Modules</span>
+      </div>
+    </div>
+
+    <div class="glass-card stat">
+      <div class="icon-circle report">📝</div>
+      <div class="stat-content">
+        <span class="count">{{ reportsFiled }}</span>
+        <span class="label">Reports Filed</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- 1. Highlighted Upcoming Event -->
+    @if (upcomingDrill) {
+      <section class="main-card drill-highlight">
+        <div class="card-tag">Upcoming Safety Event</div>
+        <h2>{{ upcomingDrill.title }}</h2>
+        <div class="drill-info">
+          <div class="info-item">
+            <span>📅</span>
+            <p>{{ upcomingDrill.startDate }}</p>
+          </div>
+          <div class="info-item">
+            <span>📝</span>
+            <p>{{ upcomingDrill.status }}</p>
+          </div>
+        </div>
+        <p class="description-text">{{ upcomingDrill.description }}</p>
+        <button class="action-link" routerLink="/safety-training">Review Protocol</button>
+      </section>
+    } @else {
+      <section class="main-card drill-highlight empty">
+        <h2>No Upcoming Drills</h2>
+        <p>Your schedule is currently clear.</p>
+      </section>
+    }
+
+    <!-- 2. My Specific Assignments (Personal) -->
+    <section class="programs-section">
+      <div class="section-header">
+        <h2>My Assigned Safety Modules</h2>
+      </div>
+      
+      <div class="program-list">
+        @for (item of myAssignedModules; track item.trainingId) {
+          <div class="program-item">
+            <div class="program-details">
+              <span class="category-tag" [ngClass]="item.status.toLowerCase()">
+                {{ item.status }}
+              </span>
+              <h3>{{ item.displayTitle }}</h3>
+              <p>Due Date: {{ item.completionDate }}</p>
+              <button class="action-btn" routerLink="/safety-training">Start Module</button>
+            </div>
+          </div>
+        } @empty {
+          <p class="empty-msg">No training modules assigned to you yet.</p>
+        }
+      </div>
+    </section>
+
+    <!-- 3. General Safety Programs (School-wide) -->
+    <section class="programs-section">
+      <div class="section-header">
+        <h2>General School Programs</h2>
+      </div>
+      
+      <div class="program-list">
+        @for (prog of programs; track prog.id) {
+          <div class="program-item">
+            <div class="date-badge">
+              <span class="day">{{ prog.startDate.split('/')[0] }}</span>
+              <span class="month">{{ prog.startDate.split('/')[1] }}</span>
+            </div>
+            <div class="program-details">
+              <span class="category-tag" [ngClass]="prog.status.toLowerCase()">
+                {{ prog.status }}
+              </span>
+              <h3>{{ prog.title }}</h3>
+              <p>{{ prog.description }}</p>
+            </div>
+          </div>
+        } @empty {
+          <p class="empty-msg">No school-wide programs found.</p>
+        }
+      </div>
+    </section>
+  </div>
+</div>

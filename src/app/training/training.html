@@ -1,0 +1,47 @@
+<div class="training-container">
+  <header class="page-header">
+    <h1>🛡️ My Safety Assignments</h1>
+    <p>Complete your enrolled programs to stay compliant.</p>
+  </header>
+
+  @if (isLoading) {
+    <div class="loader-container">
+      <div class="loader"></div>
+      <p>Loading your assignments...</p>
+    </div>
+  } @else {
+    <div class="training-grid">
+      @for (item of myTrainings; track item.trainingId) {
+        <div class="training-card" [ngClass]="(item.status || '').toLowerCase()">
+          <div class="card-header">
+            <span class="id-tag">Assignment #{{ item.trainingId }}</span>
+            <span class="status-badge">{{ item.status }}</span>
+          </div>
+          
+          <h3>{{ item.programTitle || 'Safety Program #' + item.programId }}</h3>
+          
+          <div class="card-details">
+            <p>📅 <strong>Due Date:</strong> {{ item.completionDate }}</p>
+          </div>
+
+          <div class="card-actions">
+            @if (item.status === 'Pending') {
+              <button class="btn-complete" (click)="completeTraining(item)">
+                Mark as Finished
+              </button>
+            } @else {
+              <div class="success-box">
+                <span class="success-msg">✅ Training Accomplished</span>
+              </div>
+            }
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <div class="empty-icon">🎉</div>
+          <p>You're all caught up! No pending assignments.</p>
+        </div>
+      }
+    </div>
+  }
+</div>

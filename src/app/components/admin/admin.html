@@ -1,0 +1,76 @@
+<div class="admin-container">
+  <header class="admin-header">
+    <div class="brand-section">
+      <span class="admin-icon">🛡️</span>
+      <div>
+        <h1>Personnel Audit Command</h1>
+        <p>Reviewing historical resolution data by User ID</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="search-bar-container">
+    <div class="search-box">
+      <label>Officer ID</label>
+      <div class="input-group">
+        <input type="text" [(ngModel)]="targetUserId" placeholder="e.g. 9" class="id-input">
+        <button class="load-btn" (click)="fetchResolutionsByUser()">
+          <span *ngIf="!isLoading">🔍 Sync Records</span>
+          <span *ngIf="isLoading">⏳ Fetching...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="audit-main">
+    <div class="table-card">
+      <div class="table-header">
+        <h2>Resolution History: <span class="highlight">User #{{ targetUserId }}</span></h2>
+        <span class="record-count" *ngIf="userResolutions.length > 0">
+          {{ userResolutions.length }} Total Incidents Handled
+        </span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Log Reference</th>
+              <th>Incident ID</th>
+              <th>Actions Performed</th>
+              <th>Date Resolved</th>
+              <th>System Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (res of userResolutions; track res.resolutionId) {
+            <tr class="audit-row">
+              <td><span class="log-id">#RES-{{ res.resolutionId }}</span></td>
+              <td><strong>Incident #{{ res.incidentId }}</strong></td>
+              <td>
+                <div class="action-bubble">{{ res.actions }}</div>
+              </td>
+              <td>{{ res.date }}</td>
+              <td>
+                <span class="status-pill" [ngClass]="res.status.toLowerCase()">
+                  {{ res.status }}
+                </span>
+              </td>
+            </tr>
+            }
+
+            @if (userResolutions.length === 0 && !isLoading) {
+            <tr>
+              <td colspan="5" class="empty-state">
+                <div class="empty-msg">
+                  <p>No records found for Officer #{{ targetUserId }}</p>
+                </div>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>

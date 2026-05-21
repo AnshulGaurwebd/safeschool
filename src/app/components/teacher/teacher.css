@@ -1,0 +1,123 @@
+.teacher-container {
+  padding: 2.5rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  background-color: #fcfdfe;
+}
+
+.welcome-header { margin-bottom: 3rem; }
+.welcome-header h1 { font-size: 2.5rem; color: #1e293b; letter-spacing: -1px; }
+.welcome-header p { color: #64748b; font-size: 1.1rem; }
+
+.stat-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+.glass-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f1f5f9;
+}
+
+.icon-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.student { background-color: #eff6ff; color: #3b82f6; }
+.drill { background-color: #fff1f2; color: #f43f5e; }
+.report { background-color: #f0fdf4; color: #22c55e; }
+
+.count { display: block; font-size: 2rem; font-weight: 800; color: #1e293b; }
+.label { font-size: 0.9rem; color: #64748b; font-weight: 500; }
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 2rem;
+}
+
+.main-card {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: white;
+  padding: 2rem;
+  border-radius: 24px;
+  position: relative;
+}
+
+.card-tag {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.drill-info { margin: 2rem 0; }
+.info-item { display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem; font-size: 1.1rem; }
+
+.action-link {
+  background: white;
+  color: #1e293b;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.program-item {
+  display: flex;
+  gap: 1.5rem;
+  background: white;
+  padding: 1.2rem;
+  border-radius: 16px;
+  margin-bottom: 1.2rem;
+  border: 1px solid #f1f5f9;
+  transition: transform 0.2s;
+}
+
+.program-item:hover { transform: translateX(5px); }
+
+.date-badge {
+  background: #f1f5f9;
+  padding: 0.8rem;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 60px;
+}
+
+.day { display: block; font-size: 1.4rem; font-weight: 800; color: #1e293b; }
+.month { font-size: 0.7rem; font-weight: 700; color: #64748b; }
+
+.category-tag {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.category-tag.safety { background: #fee2e2; color: #991b1b; }
+.category-tag.workshop { background: #fef3c7; color: #92400e; }
+.category-tag.academic { background: #e0e7ff; color: #3730a3; }
+
+@media (max-width: 850px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}

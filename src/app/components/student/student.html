@@ -1,0 +1,110 @@
+<div class="student-container">
+  <header class="student-header">
+    <div class="header-text">
+      <h1>Student Safety Portal</h1>
+      <p>Your voice matters. Help us keep SafeSchool secure.</p>
+    </div>
+    <div class="header-stats">
+      <div class="mini-stat">
+        <span class="stat-label">My Reports</span>
+        <span class="stat-value">{{ incidents.length }}</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="form-container">
+    <div class="form-sidebar">
+      <h3>Submit a Report</h3>
+      <p>Select the incident type and provide details. Reports are handled with strict confidentiality.</p>
+      <div class="safety-tip">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="tip-icon"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>In case of immediate danger, please contact campus security directly.</span>
+      </div>
+    </div>
+
+    <div class="form-main">
+  <form [formGroup]="incidentForm" (ngSubmit)="submitReport()">
+    <div class="input-grid">
+      
+      <!-- Type Selection -->
+      <div class="input-box full">
+        <label>Incident Type</label>
+        <select formControlName="type">
+          <option value="">Select Category</option>
+          <option value="Bullying">🚫 Bullying</option>
+          <option value="Harassment">⚠️ Harassment</option>
+          <option value="Vandalism">🎨 Vandalism</option>
+          <option value="Damage">🛠️ Property Damage</option>
+          <option value="Suspicious">🕵️ Suspicious Activity</option>
+        </select>
+      </div>
+
+      <!-- Location Input -->
+      <div class="input-box">
+        <label>Location</label>
+        <input type="text" formControlName="location" placeholder="e.g. A-wing, Cafeteria">
+      </div>
+
+      <!-- Date Input (HTML gives yyyy-mm-dd, TS converts it) -->
+      <div class="input-box">
+
+            <label>Date & Time</label>
+
+            <div class="datetime-group">
+
+              <input type="date" formControlName="date">
+
+              <input type="time" formControlName="time">
+
+            </div>
+
+          </div>
+
+
+      <!-- Note: Description removed here as it is not in your DTO -->
+    </div>
+
+    <button type="submit" class="primary-submit-btn" [disabled]="incidentForm.invalid">
+      Submit Secure Report
+    </button>
+  </form>
+</div>
+  </div>
+
+  <section class="history-section">
+    <div class="section-header">
+      <h2>Recent Submissions</h2>
+      <button class="filter-btn">Filter: All</button>
+    </div>
+
+    <div class="table-card">
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Reported On</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let incident of incidents">
+            <td>
+              <div class="type-cell">
+                <span class="type-icon"></span>
+                {{ incident.type }}
+              </div>
+            </td>
+            <td>{{ incident.location }}</td>
+            <td>{{ incident.date | date:'mediumDate' }}</td>
+            <td>
+              <span class="badge" [ngClass]="incident.status.toLowerCase()">
+                {{ incident.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

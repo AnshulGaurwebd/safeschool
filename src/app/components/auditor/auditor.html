@@ -1,0 +1,142 @@
+<div class="auditor-container">
+  <header class="auditor-header">
+    <div class="head">
+      <h1>Safety Compliance Audit</h1>
+      <p>Verifying incident resolutions against safety protocols across the network.</p>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon actions">📁</div>
+      <div class="stat-info">
+        <span class="label">Total Cases</span>
+        <span class="value">{{ stats.totalIncidents }}</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon updates">✅</div>
+      <div class="stat-info">
+        <span class="label">Resolved</span>
+        <span class="value">{{ stats.resolvedCases }}</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon users">⏳</div>
+      <div class="stat-info">
+        <span class="label">Pending Action</span>
+        <span class="value">{{ stats.pendingAudit }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="audit-card">
+    <div class="card-header">
+      <h3>Case Verification Queue</h3>
+      <div class="search-box">
+        <input type="text" placeholder="Filter by type or location...">
+      </div>
+    </div>
+    
+    <div class="table-container">
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>Case ID</th>
+            <th>Type</th>
+            <th>Severity</th>
+            <th>Location</th>
+            <th>Current Status</th>
+            <th>Compliance Audit</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (inc of incidents; track inc.incidentId) {
+          <tr>
+            <td><code>#{{ inc.incidentId || inc.id }}</code></td>
+            <td><strong>{{ inc.type }}</strong></td>
+            <td>
+              <span class="severity-tag" [ngClass]="(inc.severity || 'Normal').toLowerCase()">
+                {{ inc.severity || 'Normal' }}
+              </span>
+            </td>
+            <td>{{ inc.location }}</td>
+            <td>
+              <span class="status-indicator" [attr.data-status]="(inc.status || '').toLowerCase()">
+  {{ inc.status }}
+</span>
+            </td>
+            <td>
+              <button class="inspect-btn" 
+                      (click)="inspectResolution(inc.incidentId || inc.id)" 
+                      [disabled]="isSearching">
+                {{ isSearching ? '⌛ Loading...' : '🔎 View Resolution' }}
+              </button>
+            </td>
+          </tr>
+          }
+
+          @if (incidents.length === 0) {
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 2rem;">No incidents found in the system.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  @if (showDetailModal) {
+    <div class="modal-overlay">
+      <div class="modal-content audit-modal">
+        <div class="modal-header">
+          <div class="header-text">
+            <h2>Resolution Inspection</h2>
+            <p>Verifying safety response integrity</p>
+          </div>
+          <button class="close-x" (click)="showDetailModal = false">&times;</button>
+        </div>
+        
+        <div class="modal-body">
+  @if (selectedResolution && (selectedResolution.resolutionId || selectedResolution.id || selectedResolution.actions)) {
+    <div class="audit-details">
+      <div class="detail-row">
+        <span class="dt">Log Reference:</span>
+        <span class="dd">#{{ selectedResolution.resolutionId || selectedResolution.id }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="dt">Officer:</span>
+        <span class="dd">User {{ selectedResolution.userId }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="dt">Actions Taken:</span>
+        <span class="dd highlight-box">{{ selectedResolution.actions }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="dt">Date:</span>
+        <span class="dd">{{ selectedResolution.date }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="dt">Status:</span>
+        <span class="dd"><strong>{{ selectedResolution.status }}</strong></span>
+      </div>
+    </div>
+  } @else {
+    <div class="no-resolution-alert">
+      <div class="alert-icon">⚠️</div>
+      <h3>Action Pending</h3>
+      <p>No resolution data found for Incident #{{selectedIncidentId}}. Please ensure the Safety Officer has submitted their report.</p>
+    </div>
+  }
+</div>
+        
+        <div class="modal-footer">
+          <button class="btn-secondary" (click)="showDetailModal = false">Close</button>
+          @if (selectedResolution) {
+            <button class="btn-primary" (click)="showDetailModal = false">Finalize Audit</button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

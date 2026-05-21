@@ -1,0 +1,44 @@
+<div class="home-container">
+  <section class="hero-section">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <span class="top-label">Trusted Campus Security</span>
+        <h1>Creating a Safer Learning Environment</h1>
+        <p>SafeSchool provides a unified platform for monitoring, reporting, and auditing campus safety protocols to protect our community.</p>
+        <div class="hero-btns">
+          <button class="primary-btn" routerLink="/safety-training">Get Started</button>
+          <button class="secondary-btn" routerLink="/student">Report Incident</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="section-header">
+      <h2>Our Core Pillars</h2>
+      <p>Comprehensive safety management for modern educational institutions.</p>
+    </div>
+
+    <div class="features-grid">
+      @for (feature of features; track feature.title) {
+        <div class="feature-card">
+          <div class="feature-icon">{{ feature.icon }}</div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="access-section">
+    <div class="access-card">
+      <div class="access-text">
+        <h3>Ready to perform your duties?</h3>
+        <p>Access your specific role-based dashboard to manage reports, audits, or training.</p>
+      </div>
+      <button class="outline-btn" routerLink="/login">Member Login</button>
+    </div>
+  </section>
+
+  
+</div>

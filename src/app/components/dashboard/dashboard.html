@@ -1,0 +1,50 @@
+<div class="home-container">
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>Welcome to SafeSchool</h1>
+      <p>Ensuring a secure and compliant environment for students and staff.</p>
+      <button class="cta-btn" routerLink="/safety-officer">View Reports</button>
+    </div>
+  </section>
+
+  <div class="stats-grid">
+    <div class="stat-card active">
+      <h3>Active</h3>
+      <p class="count">{{ stats.active }}</p>
+    </div>
+    <div class="stat-card pending">
+      <h3>Pending</h3>
+      <p class="count">{{ stats.pending }}</p>
+    </div>
+    <div class="stat-card completed">
+      <h3>Completed</h3>
+      <p class="count">{{ stats.completed }}</p>
+    </div>
+  </div>
+
+  <div class="incident-table-container">
+    <h3>Recent Activity</h3>
+    <table class="incident-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Description</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of recentIncidents">
+          <td>#{{ item.id }}</td>
+          <td>{{ item.description }}</td>
+          <td>{{ item.date }}</td>
+          <td>
+            <span class="status-tag" [ngClass]="item.status.toLowerCase()">
+              {{ item.status }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
